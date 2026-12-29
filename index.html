@@ -1,61 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eaf5ff">
-<title>Mini Washer DIY — игрушечная стиральная машина</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1ec">
+<title>Mini Washer DIY — настоящая мини-стиральная машина</title>
 <style>
-:root{--blue:#287fbd;--navy:#183c59;--pale:#eaf5ff;--line:#d7e8f5;--white:#fff;--mint:#dff7ef}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf5ff,#f8fbff 420px);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
-header{padding:34px 18px 24px;text-align:center}.tag{display:inline-block;padding:7px 12px;background:#d6edff;border-radius:30px;color:#236b9f;font-size:12px;font-weight:800;letter-spacing:1px}
-h1{font-size:clamp(32px,7vw,54px);margin:14px 0 8px;letter-spacing:-1.5px}.sub{max-width:620px;margin:auto;color:#54718a;line-height:1.55}
-main{max-width:960px;margin:auto;padding:0 16px 50px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 14px 40px #2b679014}
-.machine{height:300px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e9f6ff,#d5eafa);border-radius:22px;overflow:hidden}
-.washer{width:205px;height:250px;border-radius:24px;background:linear-gradient(135deg,#fff,#c8e1f4);border:5px solid #fff;box-shadow:0 15px 25px #34698a35;position:relative;padding-top:18px}
-.panel{height:35px;margin:0 14px 12px;border-radius:9px;background:#b5d8f1;border:2px solid #fff;display:flex;align-items:center;gap:6px;padding:0 9px}.dot{width:8px;height:8px;background:#fff;border-radius:50%}.dial{margin-left:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #76add5}
-.door{width:128px;height:128px;border-radius:50%;margin:auto;border:10px solid #edf7ff;background:radial-gradient(circle at 35% 30%,#d8f4ff,#68b6df 72%);box-shadow:inset 0 0 0 4px #8fc9e8;position:relative;overflow:hidden}
-.door:before{content:"";position:absolute;inset:13px;border:3px dotted #e9fbff;border-radius:50%}.waterline{position:absolute;bottom:0;height:32%;background:#51b6e6a8;width:100%}.sock{position:absolute;z-index:2;left:40px;top:42px;font-size:36px;transform:rotate(-18deg)}
-.foot{position:absolute;bottom:-8px;left:35px;width:24px;height:14px;background:#7da6c4;border-radius:0 0 6px 6px}.foot.r{left:auto;right:35px}
-.crank{position:absolute;right:22px;top:145px;width:45px;height:9px;background:#277bb7;border-radius:8px;transform:rotate(-10deg)}.crank:after{content:"";position:absolute;right:-5px;top:-10px;width:13px;height:29px;border-radius:8px;background:#1c6096}
-.hero-copy h2{font-size:25px;margin:0 0 10px}.hero-copy p{line-height:1.6;color:#54718a}.pill{display:inline-block;background:var(--mint);color:#24735a;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
-h2.section{font-size:28px;margin:38px 0 8px}.intro{color:#5b7890;line-height:1.5;margin:0 0 18px}
-.materials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.material,.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.material .emoji{font-size:30px}.material b{display:block;margin:8px 0 4px}.material small{color:#668197;line-height:1.4}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.step{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}.step-visual{height:110px;border-radius:14px;background:linear-gradient(145deg,#eaf6ff,#d7eafa);display:flex;align-items:center;justify-content:center;font-size:45px;position:relative}.num{position:absolute;top:7px;left:8px;background:#267eb8;color:white;border-radius:20px;padding:4px 8px;font-size:12px;font-weight:800}.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;color:#5c788e;font-size:13px;line-height:1.5}
-.note{margin-top:20px;background:#fff8df;border:1px solid #f1df9c;padding:16px 18px;border-radius:16px;color:#725b20;line-height:1.55}
-footer{text-align:center;color:#7890a2;padding:25px 12px;font-size:12px}
-@media(max-width:650px){.hero{grid-template-columns:1fr}.machine{height:270px}.materials{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.step{grid-template-columns:92px 1fr}.step-visual{height:92px;font-size:38px}}
+:root{--ink:#202a31;--muted:#66737c;--paper:#f4f1ec;--card:#fff;--line:#e4e0d9;--accent:#c93c32;--dark:#17232b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{padding:46px 20px 30px;background:#17232b;color:#fff}header .wrap,main,footer{max-width:1060px;margin:auto}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffb8ae;font-weight:700}
+h1{font-size:clamp(38px,8vw,72px);line-height:.98;letter-spacing:-2px;margin:15px 0}
+header p{max-width:650px;color:#c6d0d5;line-height:1.65;font-size:16px;margin:0}
+main{padding:26px 18px 56px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+.hero img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:18px;display:block}
+.hero-copy{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;flex-direction:column;justify-content:center}
+.label{font-size:11px;letter-spacing:1.5px;color:var(--accent);font-weight:800;text-transform:uppercase}
+h2{font-size:30px;letter-spacing:-.7px;margin:10px 0}
+p{line-height:1.65;color:var(--muted)}
+section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:16px}
+.section-head h2{margin:0}.section-head p{margin:0;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd}
+.photo div{padding:15px 16px}.photo h3{font-size:17px;margin:0 0 5px}.photo p{font-size:13px;margin:0}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fact article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}
+.fact b{display:block;margin-bottom:7px}.fact p{font-size:13px;margin:0}
+.notice{background:#fff5e9;border:1px solid #efd6b7;border-radius:15px;padding:18px 20px;margin-top:24px}
+.notice b{color:#78451e}.notice p{margin:6px 0 0;color:#705d4d;font-size:14px}
+.source{display:inline-block;margin-top:12px;color:#a52d26;font-weight:700;text-decoration:none}.source:hover{text-decoration:underline}
+footer{padding:0 18px 30px;color:#78838a;font-size:12px}
+@media(max-width:700px){header{padding:34px 18px 25px}.hero{grid-template-columns:1fr}.hero img{min-height:220px;max-height:320px}.gallery{grid-template-columns:1fr}.fact{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:7px}}
 </style>
 </head>
 <body>
-<header><span class="tag">DIY • ПОШАГОВАЯ СБОРКА</span><h1>Mini Washer</h1><p class="sub">Сделай маленькую игрушечную стиральную машину: загрузи салфетку, налей немного воды и крути ручку, чтобы барабан вращался.</p></header>
+<header><div class="wrap"><div class="kicker">Реальный DIY-проект • фотоматериалы</div><h1>Mini Washer</h1><p>Не мультяшный макет, а фотографии настоящей мини-стиральной машины, которую собрал автор Inventus. Посмотри, как выглядит готовое устройство и как устроен его маленький барабан.</p></div></header>
 <main>
-<section class="hero">
-<div class="machine" aria-label="Иллюстрация миниатюрной стиральной машины"><div class="washer"><div class="panel"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dial"></i></div><div class="door"><div class="waterline"></div><div class="sock">🧦</div></div><i class="foot"></i><i class="foot r"></i></div><div class="crank"></div></div>
-<div class="hero-copy"><span class="pill">РУЧНОЙ ПРИВОД • БЕЗ ЭЛЕКТРИЧЕСТВА</span><h2>Как будет выглядеть готовая машинка</h2><p>Это настольная игрушка с корпусом, отдельным барабаном и ручкой сбоку. Барабан вращается от руки. Вода остаётся внутри ёмкости, а ось и ручка должны быть устроены так, чтобы вода не попадала наружу.</p></div>
+<div class="hero">
+<img src="https://www.yankodesign.com/images/design_news/2023/04/auto-draft/coke_can_washing_machine_2.jpg" alt="Готовая миниатюрная стиральная машина, собранная из банки">
+<div class="hero-copy"><div class="label">Фото реального проекта</div><h2>Вот так выглядит настоящая мини-стиралка</h2><p>Это компактная машинка с верхней загрузкой. Внутри находится маленький вращающийся барабан, а корпус сделан из переработанных материалов. Она рассчитана только на очень мелкие вещи, а не на обычную одежду.</p><a class="source" href="https://www.yankodesign.com/2023/04/17/actually-functional-tiny-washing-machine-made-from-coca-cola-feels-like-a-perfect-diy-summer-project/" target="_blank" rel="noopener">Источник фотографий и описание проекта ↗</a></div>
+</div>
+<section>
+<div class="section-head"><h2>Фотографии настоящей сборки</h2><p>Это фотографии одного реального проекта, не рисунки.</p></div>
+<div class="gallery">
+<article class="photo"><img loading="lazy" src="https://www.yankodesign.com/images/design_news/2023/04/auto-draft/coke_can_washing_machine_3.jpg" alt="Воду наливают в миниатюрную стиральную машину"><div><h3>Внутри есть место для воды</h3><p>На фото показан верхний бак и прозрачная крышка.</p></div></article>
+<article class="photo"><img loading="lazy" src="https://www.yankodesign.com/images/design_news/2023/04/auto-draft/coke_can_washing_machine_4.jpg" alt="Маленькая вещь помещается в барабан мини стиральной машины"><div><h3>Загрузка маленькой вещи</h3><p>Размер барабана очень небольшой: проект подходит для мелких аксессуаров.</p></div></article>
+<article class="photo"><img loading="lazy" src="https://www.yankodesign.com/images/design_news/2023/04/auto-draft/coke_can_washing_machine_8.jpg" alt="Перфорированный внутренний барабан мини стиральной машины"><div><h3>Внутренний барабан</h3><p>Перфорированная ёмкость вращается внутри внешнего корпуса.</p></div></article>
+<article class="photo"><img loading="lazy" src="https://www.yankodesign.com/images/design_news/2023/04/auto-draft/coke_can_washing_machine_5.jpg" alt="Материалы, из которых автор сделал мини стиральную машину"><div><h3>Материалы проекта</h3><p>На оригинальном фото показаны детали, использованные автором.</p></div></article>
+</div>
 </section>
-<h2 class="section">Что понадобится</h2><p class="intro">Подготовь детали до сборки. Размеры подбирай под свой контейнер.</p>
-<div class="materials">
-<div class="material"><div class="emoji">🧺</div><b>Пластиковый контейнер</b><small>Прочный корпус с крышкой, без трещин.</small></div>
-<div class="material"><div class="emoji">🥤</div><b>Пластиковый стаканчик</b><small>Для внутреннего барабана, с гладкими краями.</small></div>
-<div class="material"><div class="emoji">🥢</div><b>Ось и ручка</b><small>Гладкая палочка или готовая ось с ручкой.</small></div>
-<div class="material"><div class="emoji">🧷</div><b>Крепления</b><small>Готовые пластиковые втулки и крепёж.</small></div>
-<div class="material"><div class="emoji">🧽</div><b>Маленькая салфетка</b><small>Небольшой кусочек ткани, который помещается в барабан.</small></div>
-<div class="material"><div class="emoji">💧</div><b>Вода и мыло</b><small>Совсем немного воды и капля мягкого мыла.</small></div>
+<section>
+<div class="section-head"><h2>Как устроена машинка</h2></div>
+<div class="fact">
+<article><b>Внешний корпус</b><p>Удерживает воду и закрывает внутренний механизм.</p></article>
+<article><b>Перфорированный барабан</b><p>В нём находятся крошечные вещи во время вращения.</p></article>
+<article><b>Привод</b><p>В оригинальном проекте барабан вращает небольшой электрический механизм.</p></article>
 </div>
-<h2 class="section">Сборка по этапам</h2><p class="intro">Сначала собери и проверь сухой механизм. Только потом добавляй воду.</p>
-<div class="steps">
-<article class="step"><div class="step-visual"><span class="num">1</span>🧺</div><div><h3>Подготовь корпус</h3><p>Поставь контейнер на ровный стол. Проверь, что крышка закрывается и пластик целый.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">2</span>🥤</div><div><h3>Подготовь барабан</h3><p>Возьми небольшой пластиковый стаканчик или готовую перфорированную ёмкость с гладкими краями.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">3</span>⭕</div><div><h3>Проверь барабан</h3><p>Убедись, что он свободно помещается внутри корпуса и не задевает стенки.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">4</span>🥢</div><div><h3>Установи ось</h3><p>Попроси взрослого закрепить ось и втулки. Ось должна вращаться ровно, без перекоса.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">5</span>↻</div><div><h3>Добавь ручку</h3><p>Снаружи закрепляется удобная ручка. Она должна быть прочно зафиксирована и не иметь острых краёв.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">6</span>🧪</div><div><h3>Проверь без воды</h3><p>Покрути ручку медленно. Барабан должен вращаться свободно и ничего не цеплять.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">7</span>🧦</div><div><h3>Загрузи салфетку</h3><p>Положи внутрь одну маленькую лёгкую салфетку. Не набивай барабан плотно.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">8</span>💧</div><div><h3>Добавь немного воды</h3><p>Налей совсем немного воды и одну каплю мягкого мыла. Не переполняй ёмкость.</p></div></article>
-<article class="step"><div class="step-visual"><span class="num">9</span>🫧</div><div><h3>Прокрути вручную</h3><p>Закрой крышку и медленно вращай ручку. Если вода протекает или ручка заедает, остановись.</p></div></article>
-</div>
-<div class="note"><b>Безопасность:</b> отверстия, ось и крепления должен подготовить взрослый. Не используй стекло, острые металлические детали, сетевое электричество или мотор рядом с водой. Не направляй машинку на людей и не вращай её слишком быстро. Это игрушечный опыт, а не настоящая бытовая стиральная машина.</div>
+<div class="notice"><b>Важно о безопасности</b><p>Это страница с фотографиями и обзором, а не инструкция по резке металлических банок, сборке электропривода или работе с водой рядом с электричеством. Не повторяй такие этапы самостоятельно. Если захочешь сделать свою версию, сначала согласуй конструкцию со взрослым и используй только безопасные готовые детали.</p></div>
+</section>
+<section>
+<div class="section-head"><h2>Посмотреть оригинал</h2></div>
+<p>В статье есть дополнительные фотографии и описание устройства. Там же можно открыть видео автора и увидеть работу мини-машинки.</p>
+<a class="source" href="https://www.yankodesign.com/2023/04/17/actually-functional-tiny-washing-machine-made-from-coca-cola-feels-like-a-perfect-diy-summer-project/" target="_blank" rel="noopener">Открыть статью с оригинальными фотографиями ↗</a>
+</section>
 </main>
-<footer>MINI WASHER DIY · Маленький проект для творчества</footer>
-</body></html>
+<footer>Mini Washer DIY · Фотографии принадлежат их авторам и опубликованы здесь со ссылкой на источник.</footer>
+</body>
+</html>
